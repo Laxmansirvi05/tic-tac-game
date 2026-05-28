@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Neon Tic-Tac-Toe</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell" aria-labelledby="game-title">
+    <section class="topbar">
+      <div>
+        <p class="eyebrow">Neon Arena</p>
+        <h1 id="game-title">Tic-Tac-Toe</h1>
+      </div>
+
+      <div class="mode-stack" aria-label="Game settings">
+        <div class="segmented-control" role="group" aria-label="Game mode">
+          <button class="segment is-active" type="button" data-mode="pvp" aria-pressed="true">
+            Local
+          </button>
+          <button class="segment" type="button" data-mode="pvc" aria-pressed="false">
+            Computer
+          </button>
+        </div>
+
+        <div class="segmented-control difficulty-control" role="group" aria-label="Computer difficulty" aria-hidden="true">
+          <button class="segment" type="button" data-difficulty="easy" aria-pressed="false" disabled>
+            Easy
+          </button>
+          <button class="segment" type="button" data-difficulty="medium" aria-pressed="false" disabled>
+            Medium
+          </button>
+          <button class="segment is-active" type="button" data-difficulty="hard" aria-pressed="true" disabled>
+            Hard
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="scoreboard" aria-label="Scoreboard">
+      <article class="score-card score-x">
+        <span class="score-label" id="score-x-label">Player 1 Wins</span>
+        <strong id="score-x">0</strong>
+      </article>
+      <article class="score-card score-draw">
+        <span class="score-label">Draws</span>
+        <strong id="score-draw">0</strong>
+      </article>
+      <article class="score-card score-o">
+        <span class="score-label" id="score-o-label">Player 2 Wins</span>
+        <strong id="score-o">0</strong>
+      </article>
+    </section>
+
+    <section class="game-panel" aria-label="Tic-Tac-Toe board">
+      <div class="status-row">
+        <div class="turn-indicator" aria-live="polite">
+          <span class="pulse-dot"></span>
+          <span id="status-text">Player 1 turn</span>
+        </div>
+      </div>
+
+      <div class="board-wrap">
+        <div class="board" id="board" role="grid" aria-label="Tic-Tac-Toe cells">
+          <button class="cell" type="button" role="gridcell" aria-label="Cell 1" data-index="0"></button>
+          <button class="cell" type="button" role="gridcell" aria-label="Cell 2" data-index="1"></button>
+          <button class="cell" type="button" role="gridcell" aria-label="Cell 3" data-index="2"></button>
+          <button class="cell" type="button" role="gridcell" aria-label="Cell 4" data-index="3"></button>
+          <button class="cell" type="button" role="gridcell" aria-label="Cell 5" data-index="4"></button>
+          <button class="cell" type="button" role="gridcell" aria-label="Cell 6" data-index="5"></button>
+          <button class="cell" type="button" role="gridcell" aria-label="Cell 7" data-index="6"></button>
+          <button class="cell" type="button" role="gridcell" aria-label="Cell 8" data-index="7"></button>
+          <button class="cell" type="button" role="gridcell" aria-label="Cell 9" data-index="8"></button>
+          <span class="winning-line" id="winning-line" aria-hidden="true"></span>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="action-button primary-action" type="button" id="reset-game">
+          <span aria-hidden="true">↻</span>
+          Reset Game
+        </button>
+        <button class="action-button" type="button" id="reset-scores">
+          <span aria-hidden="true">↺</span>
+          Reset Scores
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
